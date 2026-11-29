@@ -1,0 +1,7 @@
+raw/
+bronze/
+silver/
+gold/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
