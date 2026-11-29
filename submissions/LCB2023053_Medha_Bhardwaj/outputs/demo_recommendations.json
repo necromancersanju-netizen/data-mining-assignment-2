@@ -1,0 +1,721 @@
+{
+  "bronze_eda": {
+    "tables": {
+      "users": {
+        "shape": [
+          278858,
+          4
+        ],
+        "dtypes": {
+          "User-ID": "int64",
+          "Location": "object",
+          "Age": "float64",
+          "ingestion_timestamp": "datetime64[us, UTC]"
+        },
+        "missing": {
+          "User-ID": 0,
+          "Location": 0,
+          "Age": 110762,
+          "ingestion_timestamp": 0
+        },
+        "duplicates": 0
+      },
+      "books": {
+        "shape": [
+          271379,
+          9
+        ],
+        "dtypes": {
+          "ISBN": "object",
+          "Book-Title": "object",
+          "Book-Author": "object",
+          "Year-Of-Publication": "int64",
+          "Publisher": "object",
+          "Image-URL-S": "object",
+          "Image-URL-M": "object",
+          "Image-URL-L": "object",
+          "ingestion_timestamp": "datetime64[us, UTC]"
+        },
+        "missing": {
+          "ISBN": 0,
+          "Book-Title": 0,
+          "Book-Author": 2,
+          "Year-Of-Publication": 0,
+          "Publisher": 2,
+          "Image-URL-S": 0,
+          "Image-URL-M": 0,
+          "Image-URL-L": 0,
+          "ingestion_timestamp": 0
+        },
+        "duplicates": 0
+      },
+      "ratings": {
+        "shape": [
+          1149780,
+          4
+        ],
+        "dtypes": {
+          "User-ID": "int64",
+          "ISBN": "object",
+          "Book-Rating": "int64",
+          "ingestion_timestamp": "datetime64[us, UTC]"
+        },
+        "missing": {
+          "User-ID": 0,
+          "ISBN": 0,
+          "Book-Rating": 0,
+          "ingestion_timestamp": 0
+        },
+        "duplicates": 0
+      }
+    },
+    "ratings_distribution": {
+      "0": 716109,
+      "1": 1770,
+      "2": 2759,
+      "3": 5996,
+      "4": 8904,
+      "5": 50974,
+      "6": 36924,
+      "7": 76457,
+      "8": 103736,
+      "9": 67541,
+      "10": 78610
+    },
+    "zero_ratings_count": 716109,
+    "zero_ratings_pct": 62.28,
+    "explicit_ratings_count": 433671,
+    "age_stats": {
+      "non_null": 168096,
+      "null": 110762,
+      "min": 0.0,
+      "median": 32.0,
+      "max": 244.0,
+      "below_5": 882,
+      "above_100": 366
+    },
+    "year_stats": {
+      "min": 0,
+      "median": 1995,
+      "max": 2050,
+      "zero_count": 4619,
+      "future_count": 11
+    },
+    "ratings_per_user": {
+      "unique_users": 105283,
+      "min": 1,
+      "median": 1.0,
+      "mean": 10.92,
+      "max": 13602,
+      "lt_10_pct": 87.56
+    },
+    "ratings_per_book": {
+      "unique_books": 340556,
+      "min": 1,
+      "median": 1.0,
+      "mean": 3.38,
+      "max": 2502,
+      "lt_10_pct": 94.62
+    },
+    "matrix_sparsity": {
+      "unique_users_in_ratings": 105283,
+      "unique_books_in_ratings": 340556,
+      "observed_pairs": 1149780,
+      "possible_pairs": 35854757348,
+      "density_pct": 0.003207,
+      "sparsity_pct": 99.996793
+    }
+  },
+  "silver_funnel": {
+    "bronze_ratings": 1149780,
+    "explicit_ratings": 433671,
+    "referential_matched": 383853,
+    "silver_k_core_ratings": 41469,
+    "silver_users": 1820,
+    "silver_books": 2030
+  },
+  "gold_stats": {
+    "matrix_shape": [
+      1820,
+      2030
+    ],
+    "nnz": 41469,
+    "density_pct": 1.1224
+  },
+  "similar_book_checks": {
+    "The Da Vinci Code": [
+      {
+        "ISBN": "0671027360",
+        "Book-Title": "Angels & Demons",
+        "Book-Author": "Dan Brown",
+        "cosine_similarity": 0.2398,
+        "rating_count": 99,
+        "avg_rating": 8.162
+      },
+      {
+        "ISBN": "0316666343",
+        "Book-Title": "The Lovely Bones: A Novel",
+        "Book-Author": "Alice Sebold",
+        "cosine_similarity": 0.1783,
+        "rating_count": 223,
+        "avg_rating": 8.238
+      },
+      {
+        "ISBN": "0316155306",
+        "Book-Title": "The Narrows: A Novel",
+        "Book-Author": "Michael Connelly",
+        "cosine_similarity": 0.1763,
+        "rating_count": 11,
+        "avg_rating": 8.0
+      },
+      {
+        "ISBN": "0374199698",
+        "Book-Title": "Middlesex: A Novel",
+        "Book-Author": "Jeffrey Eugenides",
+        "cosine_similarity": 0.1749,
+        "rating_count": 29,
+        "avg_rating": 8.31
+      },
+      {
+        "ISBN": "0316780812",
+        "Book-Title": "Sea Glass: A Novel",
+        "Book-Author": "Anita Shreve",
+        "cosine_similarity": 0.1616,
+        "rating_count": 12,
+        "avg_rating": 8.583
+      },
+      {
+        "ISBN": "0525947299",
+        "Book-Title": "No Second Chance",
+        "Book-Author": "Harlan Coben",
+        "cosine_similarity": 0.1599,
+        "rating_count": 19,
+        "avg_rating": 8.684
+      },
+      {
+        "ISBN": "0553802488",
+        "Book-Title": "The Face",
+        "Book-Author": "Dean Koontz",
+        "cosine_similarity": 0.1575,
+        "rating_count": 12,
+        "avg_rating": 8.417
+      },
+      {
+        "ISBN": "0446531332",
+        "Book-Title": "Nights In Rodanthe",
+        "Book-Author": "Nicholas Sparks",
+        "cosine_similarity": 0.156,
+        "rating_count": 33,
+        "avg_rating": 7.909
+      },
+      {
+        "ISBN": "0142001740",
+        "Book-Title": "The Secret Life Of Bees",
+        "Book-Author": "Sue Monk Kidd",
+        "cosine_similarity": 0.1556,
+        "rating_count": 125,
+        "avg_rating": 8.664
+      },
+      {
+        "ISBN": "0345452577",
+        "Book-Title": "The Conspiracy Club",
+        "Book-Author": "Jonathan Kellerman",
+        "cosine_similarity": 0.1506,
+        "rating_count": 12,
+        "avg_rating": 7.75
+      }
+    ],
+    "Harry Potter and the Sorcerer's Stone": [
+      {
+        "ISBN": "0439064872",
+        "Book-Title": "Harry Potter And The Chamber Of Secrets (Book 2)",
+        "Book-Author": "J. K. Rowling",
+        "cosine_similarity": 0.411,
+        "rating_count": 72,
+        "avg_rating": 8.778
+      },
+      {
+        "ISBN": "0439136369",
+        "Book-Title": "Harry Potter And The Prisoner Of Azkaban (Book 3)",
+        "Book-Author": "J. K. Rowling",
+        "cosine_similarity": 0.3156,
+        "rating_count": 59,
+        "avg_rating": 8.983
+      },
+      {
+        "ISBN": "0439139597",
+        "Book-Title": "Harry Potter And The Goblet Of Fire (Book 4)",
+        "Book-Author": "J. K. Rowling",
+        "cosine_similarity": 0.2541,
+        "rating_count": 78,
+        "avg_rating": 9.359
+      },
+      {
+        "ISBN": "043935806X",
+        "Book-Title": "Harry Potter And The Order Of The Phoenix (Book 5)",
+        "Book-Author": "J. K. Rowling",
+        "cosine_similarity": 0.2429,
+        "rating_count": 111,
+        "avg_rating": 9.072
+      },
+      {
+        "ISBN": "0804115613",
+        "Book-Title": "Fried Green Tomatoes At The Whistle Stop Cafe",
+        "Book-Author": "Fannie Flagg",
+        "cosine_similarity": 0.1885,
+        "rating_count": 18,
+        "avg_rating": 8.667
+      },
+      {
+        "ISBN": "0380017601",
+        "Book-Title": "Love Story",
+        "Book-Author": "Erich Segal",
+        "cosine_similarity": 0.1696,
+        "rating_count": 10,
+        "avg_rating": 7.2
+      },
+      {
+        "ISBN": "055321313X",
+        "Book-Title": "Anne Of Green Gables (Anne Of Green Gables Novels (Paperback))",
+        "Book-Author": "L.m. Montgomery",
+        "cosine_similarity": 0.1633,
+        "rating_count": 31,
+        "avg_rating": 8.903
+      },
+      {
+        "ISBN": "0553213156",
+        "Book-Title": "Anne Of Ingleside (Anne Of Green Gables Novels (Paperback))",
+        "Book-Author": "L.m. Montgomery",
+        "cosine_similarity": 0.1561,
+        "rating_count": 13,
+        "avg_rating": 9.231
+      },
+      {
+        "ISBN": "0385474016",
+        "Book-Title": "Like Water For Chocolate: A Novel In Monthly Installments With Recipes, Romances And Home Remedies",
+        "Book-Author": "Laura Esquivel",
+        "cosine_similarity": 0.1551,
+        "rating_count": 25,
+        "avg_rating": 7.76
+      },
+      {
+        "ISBN": "0812551478",
+        "Book-Title": "Blood Of The Fold (Sword Of Truth, Book 3)",
+        "Book-Author": "Terry Goodkind",
+        "cosine_similarity": 0.1542,
+        "rating_count": 12,
+        "avg_rating": 8.917
+      }
+    ]
+  },
+  "user_recommendations": [
+    {
+      "user_id": 51992,
+      "total_rated": 16,
+      "top_rated_books": [
+        {
+          "ISBN": "0385479565",
+          "Book-Title": "The Hot Zone",
+          "Book-Author": "Richard Preston",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0380714752",
+          "Book-Title": "The True Confessions Of Charlotte Doyle (Rack)",
+          "Book-Author": "Avi",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0070212570",
+          "Book-Title": "Fried Green Tomatoes At The Whistle Stop Cafe",
+          "Book-Author": "Fannie Flagg",
+          "user_rating": 9.0
+        },
+        {
+          "ISBN": "0671510053",
+          "Book-Title": "Shipping News",
+          "Book-Author": "Annie Proulx",
+          "user_rating": 9.0
+        },
+        {
+          "ISBN": "0451166582",
+          "Book-Title": "The Eyes Of The Dragon",
+          "Book-Author": "Stephen King",
+          "user_rating": 9.0
+        },
+        {
+          "ISBN": "0684867621",
+          "Book-Title": "The Girl Who Loved Tom Gordon : A Novel",
+          "Book-Author": "Stephen King",
+          "user_rating": 9.0
+        },
+        {
+          "ISBN": "0316569321",
+          "Book-Title": "White Oleander : A Novel",
+          "Book-Author": "Janet Fitch",
+          "user_rating": 9.0
+        },
+        {
+          "ISBN": "0440208459",
+          "Book-Title": "Burn Marks (V.i. Warshawski Novels (Paperback))",
+          "Book-Author": "Sara Paretsky",
+          "user_rating": 8.0
+        }
+      ],
+      "recommendations": [
+        {
+          "ISBN": "0670894605",
+          "Book-Title": "The Secret Life Of Bees",
+          "Book-Author": "Sue Monk Kidd",
+          "weighted_score": 7.1805,
+          "avg_rating": 8.826,
+          "rating_count": 23
+        },
+        {
+          "ISBN": "0064400042",
+          "Book-Title": "On The Banks Of Plum Creek",
+          "Book-Author": "Laura Ingalls Wilder",
+          "weighted_score": 6.5276,
+          "avg_rating": 8.769,
+          "rating_count": 13
+        },
+        {
+          "ISBN": "0385319207",
+          "Book-Title": "One True Thing",
+          "Book-Author": "Anna Quindlen",
+          "weighted_score": 5.8025,
+          "avg_rating": 8.571,
+          "rating_count": 14
+        },
+        {
+          "ISBN": "0064400085",
+          "Book-Title": "These Happy Golden Years (Little House)",
+          "Book-Author": "Laura Ingalls Wilder",
+          "weighted_score": 5.3039,
+          "avg_rating": 8.3,
+          "rating_count": 10
+        },
+        {
+          "ISBN": "0440214114",
+          "Book-Title": "Mixed Blessings",
+          "Book-Author": "Danielle Steel",
+          "weighted_score": 4.7558,
+          "avg_rating": 6.545,
+          "rating_count": 11
+        },
+        {
+          "ISBN": "0553278029",
+          "Book-Title": "A Great Deliverance",
+          "Book-Author": "Elizabeth George",
+          "weighted_score": 4.4913,
+          "avg_rating": 7.786,
+          "rating_count": 14
+        },
+        {
+          "ISBN": "0385337639",
+          "Book-Title": "Crow Lake (Today Show Book Club #7)",
+          "Book-Author": "Mary Lawson",
+          "weighted_score": 4.4363,
+          "avg_rating": 8.538,
+          "rating_count": 13
+        },
+        {
+          "ISBN": "0312305060",
+          "Book-Title": "The Hours: A Novel",
+          "Book-Author": "Michael Cunningham",
+          "weighted_score": 4.3426,
+          "avg_rating": 7.655,
+          "rating_count": 55
+        },
+        {
+          "ISBN": "068484477X",
+          "Book-Title": "Stones From The River",
+          "Book-Author": "Ursula Hegi",
+          "weighted_score": 4.2869,
+          "avg_rating": 8.196,
+          "rating_count": 56
+        },
+        {
+          "ISBN": "0060540753",
+          "Book-Title": "Patron Saint Of Liars : A Novel",
+          "Book-Author": "Ann Patchett",
+          "weighted_score": 4.1968,
+          "avg_rating": 7.545,
+          "rating_count": 11
+        }
+      ]
+    },
+    {
+      "user_id": 124487,
+      "total_rated": 35,
+      "top_rated_books": [
+        {
+          "ISBN": "0449003787",
+          "Book-Title": "\"O\" Is For Outlaw",
+          "Book-Author": "Sue Grafton",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0061000043",
+          "Book-Title": "A Thief Of Time (Joe Leaphorn/Jim Chee Novels)",
+          "Book-Author": "Tony Hillerman",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0553579983",
+          "Book-Title": "And Then You Die",
+          "Book-Author": "Iris Johansen",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0440215625",
+          "Book-Title": "Dragonfly In Amber",
+          "Book-Author": "Diana Gabaldon",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0553290789",
+          "Book-Title": "Genuine Lies",
+          "Book-Author": "Nora Roberts",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0345413873",
+          "Book-Title": "Monster : A Novel (Alex Delaware Novels (Paperback))",
+          "Book-Author": "Jonathan Kellerman",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0425136981",
+          "Book-Title": "Shadowfires",
+          "Book-Author": "Dean R. Koontz",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0446604666",
+          "Book-Title": "Sick Puppy",
+          "Book-Author": "Carl Hiaasen",
+          "user_rating": 10.0
+        }
+      ],
+      "recommendations": [
+        {
+          "ISBN": "0373243790",
+          "Book-Title": "Considering Kate (The Stanislaskis) (Silhouette Special Edition)",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 15.9987,
+          "avg_rating": 8.0,
+          "rating_count": 16
+        },
+        {
+          "ISBN": "0373483503",
+          "Book-Title": "Macgregor Brides (Macgregors)",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 15.3808,
+          "avg_rating": 7.957,
+          "rating_count": 23
+        },
+        {
+          "ISBN": "0373484224",
+          "Book-Title": "Stanislaski Brothers (Silhouette Promo)",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 12.6276,
+          "avg_rating": 7.1,
+          "rating_count": 20
+        },
+        {
+          "ISBN": "0515121843",
+          "Book-Title": "Sea Swept (Quinn Brothers (Paperback))",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 11.7716,
+          "avg_rating": 7.692,
+          "rating_count": 26
+        },
+        {
+          "ISBN": "0373483880",
+          "Book-Title": "The Macgregors: Serena - Caine (The Macgregors)",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 11.251,
+          "avg_rating": 8.364,
+          "rating_count": 11
+        },
+        {
+          "ISBN": "042518630X",
+          "Book-Title": "Purity In Death",
+          "Book-Author": "J.d. Robb",
+          "weighted_score": 11.1939,
+          "avg_rating": 8.05,
+          "rating_count": 20
+        },
+        {
+          "ISBN": "0373483694",
+          "Book-Title": "Macgregor Grooms (Macgregors)",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 10.9937,
+          "avg_rating": 7.5,
+          "rating_count": 14
+        },
+        {
+          "ISBN": "0373484410",
+          "Book-Title": "Time And Again",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 10.9392,
+          "avg_rating": 7.765,
+          "rating_count": 17
+        },
+        {
+          "ISBN": "0515103969",
+          "Book-Title": "The Endearment",
+          "Book-Author": "Lavyrle Spencer",
+          "weighted_score": 10.7724,
+          "avg_rating": 8.0,
+          "rating_count": 10
+        },
+        {
+          "ISBN": "0515127833",
+          "Book-Title": "River's End",
+          "Book-Author": "Nora Roberts",
+          "weighted_score": 10.7221,
+          "avg_rating": 7.636,
+          "rating_count": 22
+        }
+      ]
+    },
+    {
+      "user_id": 234828,
+      "total_rated": 80,
+      "top_rated_books": [
+        {
+          "ISBN": "0140143505",
+          "Book-Title": "84 Charing Cross Road",
+          "Book-Author": "Helene Hanff",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0451523377",
+          "Book-Title": "Dracula (Signet Classics (Paperback))",
+          "Book-Author": "Bram Stoker",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0743467523",
+          "Book-Title": "Dreamcatcher",
+          "Book-Author": "Stephen King",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0441172717",
+          "Book-Title": "Dune (Remembering Tomorrow)",
+          "Book-Author": "Frank Herbert",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0812550706",
+          "Book-Title": "Ender's Game (Ender Wiggins Saga (Paperback))",
+          "Book-Author": "Orson Scott Card",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0425109720",
+          "Book-Title": "Patriot Games (Jack Ryan Novels)",
+          "Book-Author": "Tom Clancy",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0345353145",
+          "Book-Title": "Sphere",
+          "Book-Author": "Michael Crichton",
+          "user_rating": 10.0
+        },
+        {
+          "ISBN": "0060392452",
+          "Book-Title": "Stupid White Men ...and Other Sorry Excuses For The State Of The Nation!",
+          "Book-Author": "Michael Moore",
+          "user_rating": 10.0
+        }
+      ],
+      "recommendations": [
+        {
+          "ISBN": "0451147367",
+          "Book-Title": "The Bachman Books: Rage, The Long Walk, Roadwork, The Running Man",
+          "Book-Author": "Stephen King",
+          "weighted_score": 17.1957,
+          "avg_rating": 8.667,
+          "rating_count": 15
+        },
+        {
+          "ISBN": "0451153553",
+          "Book-Title": "Misery",
+          "Book-Author": "Stephen King",
+          "weighted_score": 16.3381,
+          "avg_rating": 8.174,
+          "rating_count": 23
+        },
+        {
+          "ISBN": "0451176464",
+          "Book-Title": "Gerald's Game",
+          "Book-Author": "Stephen King",
+          "weighted_score": 15.4448,
+          "avg_rating": 7.6,
+          "rating_count": 40
+        },
+        {
+          "ISBN": "0451156609",
+          "Book-Title": "The Tommyknockers",
+          "Book-Author": "Stephen King",
+          "weighted_score": 15.1838,
+          "avg_rating": 7.405,
+          "rating_count": 42
+        },
+        {
+          "ISBN": "0425104338",
+          "Book-Title": "Stephen King's Danse Macabre",
+          "Book-Author": "Stephen King",
+          "weighted_score": 14.958,
+          "avg_rating": 8.0,
+          "rating_count": 11
+        },
+        {
+          "ISBN": "0451177096",
+          "Book-Title": "Dolores Claiborne",
+          "Book-Author": "Stephen King",
+          "weighted_score": 14.6777,
+          "avg_rating": 7.778,
+          "rating_count": 27
+        },
+        {
+          "ISBN": "034529873X",
+          "Book-Title": "Moreta: Dragonlady Of Pern",
+          "Book-Author": "Anne Mccaffrey",
+          "weighted_score": 12.325,
+          "avg_rating": 8.091,
+          "rating_count": 11
+        },
+        {
+          "ISBN": "0618002243",
+          "Book-Title": "The Return Of The King (The Lord Of The Rings, Part 3)",
+          "Book-Author": "J. R. R. Tolkien",
+          "weighted_score": 12.3152,
+          "avg_rating": 9.583,
+          "rating_count": 12
+        },
+        {
+          "ISBN": "0425124347",
+          "Book-Title": "The Bad Place",
+          "Book-Author": "Dean R. Koontz",
+          "weighted_score": 12.1483,
+          "avg_rating": 7.917,
+          "rating_count": 24
+        },
+        {
+          "ISBN": "0451163524",
+          "Book-Title": "The Drawing Of The Three (The Dark Tower, Book 2)",
+          "Book-Author": "Stephen King",
+          "weighted_score": 12.0233,
+          "avg_rating": 8.308,
+          "rating_count": 26
+        }
+      ]
+    }
+  ]
+}
